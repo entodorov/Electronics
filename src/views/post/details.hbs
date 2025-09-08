@@ -1,0 +1,33 @@
+<section id="detailsPage">
+    <div id="detailsInfo">
+        
+        <h1>Name: {{creature.name}}</h1>
+        <div class="info"><img src="{{creature.image}}"></div>
+
+        <div class="info">
+            <h3>Type: {{creature.type}}</h3>
+            <h3>Year of Production: {{creature.production}}</h3>
+            <h3>Years of Exploitation: {{creature.exploitation}}</h3>
+            <h3>Damages: {{creature.damages}}</h3>
+            <h3>Description: {{creature.description}}</h3>
+            <h2>Price: ${{creature.price}}</h2>
+        </div>
+
+        {{#if user}}
+        <div class="buttons">
+            {{#if isOwner}}
+            <!--If user is owner-->
+            <a href="/posts/{{creature._id}}/edit" class="edit-btn">Edit</a>
+            <a href="/posts/{{creature._id}}/delete" class="delete-btn">Delete</a>
+            
+            {{else}}
+            <!--If user is not owner of the toy post-->
+            <a href="/posts/{{_id}}/buy" class="buy-btn">Buy</a>
+            {{/if}}
+            <!--If user is not the owner and is bought this toy-->
+            <p><span class="buy">Thank You For Your Purchase</span></p>
+        </div>
+        </div>
+        {{/if}}
+        
+</section>
